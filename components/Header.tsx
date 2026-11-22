@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { css } from "@/lib/css";
 import { SERVICES, SOFTWARE, INDUSTRIES } from "@/lib/data";
+import { SITE } from "@/lib/site";
 
 type Menu = "services" | "software" | "industries" | null;
 
@@ -98,6 +99,9 @@ export default function Header() {
         </nav>
 
         <div className="clmd-desktop-cta" style={css("display:flex;align-items:center;gap:10px;")}>
+          <a href={SITE.loginUrl} className="clmd-navitem" style={css(navLink + "white-space:nowrap;")}>
+            Log in
+          </a>
           <Link href="/contact" style={css("background:none;border:1px solid #D7DEE5;color:#16232F;font:inherit;font-weight:600;font-size:14px;padding:10px 18px;border-radius:8px;cursor:pointer;text-decoration:none;")}>
             Book a Demo
           </Link>
@@ -128,6 +132,9 @@ export default function Header() {
           <MobileLink href="/industries" onClick={closeAll}>Industries</MobileLink>
           <MobileLink href="/resources" onClick={closeAll}>Resources</MobileLink>
           <MobileLink href="/about" onClick={closeAll}>About</MobileLink>
+          <a href={SITE.loginUrl} onClick={closeAll} style={css("padding:12px 8px;font-weight:700;color:#0A1F44;cursor:pointer;text-decoration:none;")}>
+            Log in
+          </a>
           <Link href="/contact" onClick={closeAll} style={css("margin-top:8px;background:#0EA5A6;border:none;color:#fff;font:inherit;font-weight:700;font-size:15px;padding:14px;border-radius:8px;cursor:pointer;text-align:center;text-decoration:none;")}>
             Get Started
           </Link>

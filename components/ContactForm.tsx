@@ -21,6 +21,7 @@ export default function ContactForm() {
   const [email, setEmail] = useState("");
   const [organization, setOrganization] = useState("");
   const [message, setMessage] = useState("");
+  const [website, setWebsite] = useState(""); // honeypot — hidden from people, bots fill it
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
@@ -42,10 +43,11 @@ export default function ContactForm() {
           organization,
           message,
           need: path,
+          website,
         }),
       });
 
-      const result = await response.json();
+      const result = await response.json().catch(() => null);
       if (!response.ok) {
         throw new Error(result?.error || "Unable to submit the form.");
       }
@@ -99,19 +101,23 @@ export default function ContactForm() {
             <form onSubmit={onSubmit} style={css("display:flex;flex-direction:column;gap:14px;")}>
               <div>
                 <label style={label} htmlFor="name">Full name</label>
-                <input id="name" required type="text" value={name} onChange={(event) => setName(event.target.value)} placeholder="Jamie Rivera" style={input} />
+                <input id="name" required maxLength={120} type="text" value={name} onChange={(event) => setName(event.target.value)} placeholder="Jamie Rivera" style={input} />
               </div>
               <div>
                 <label style={label} htmlFor="email">Work email</label>
-                <input id="email" required type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="jamie@practice.com" style={input} />
+                <input id="email" required maxLength={254} type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="jamie@practice.com" style={input} />
               </div>
               <div>
                 <label style={label} htmlFor="org">Organization</label>
-                <input id="org" type="text" value={organization} onChange={(event) => setOrganization(event.target.value)} placeholder="Practice or hospital name" style={input} />
+                <input id="org" maxLength={200} type="text" value={organization} onChange={(event) => setOrganization(event.target.value)} placeholder="Practice or hospital name" style={input} />
               </div>
               <div>
                 <label style={label} htmlFor="msg">What can we help with?</label>
-                <textarea id="msg" rows={4} value={message} onChange={(event) => setMessage(event.target.value)} placeholder="A brief note on your billing or software needs" style={css("width:100%;box-sizing:border-box;border:1px solid #D7DEE5;border-radius:9px;padding:12px 14px;font:inherit;font-size:14.5px;resize:vertical;")} />
+                <textarea id="msg" required maxLength={5000} rows={4} value={message} onChange={(event) => setMessage(event.target.value)} placeholder="A brief note on your billing or software needs" style={css("width:100%;box-sizing:border-box;border:1px solid #D7DEE5;border-radius:9px;padding:12px 14px;font:inherit;font-size:14.5px;resize:vertical;")} />
+              </div>
+              <div aria-hidden="true" style={css("position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;")}>
+                <label htmlFor="website">Leave this field empty</label>
+                <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" value={website} onChange={(event) => setWebsite(event.target.value)} />
               </div>
               {error ? <div style={css("color:#B91C1C;font-size:14px;margin-top:-4px;")}>{error}</div> : null}
               <button type="submit" className="clmd-cta-primary" disabled={isSubmitting} style={css("background:#0EA5A6;border:none;color:#fff;font:inherit;font-weight:700;font-size:15px;padding:14px;border-radius:9px;cursor:pointer;margin-top:6px;opacity:" + (isSubmitting ? "0.7" : "1") + ";")}>

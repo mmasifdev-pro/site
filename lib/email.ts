@@ -18,6 +18,21 @@ const transporter = hasSmtpConfig
     })
   : null;
 
+/** Escapes visitor-supplied text so it shows as plain text inside the HTML email. */
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+/** Collapses line breaks so a value used in an email header stays on one line. */
+function oneLine(value: string): string {
+  return value.replace(/[\r\n]+/g, " ").trim();
+}
+
 export async function sendSupportEmail(payload: {
   name: string;
   email: string;
@@ -29,15 +44,21 @@ export async function sendSupportEmail(payload: {
     throw new Error("SMTP configuration is missing. Set SMTP_HOST, SMTP_PORT, SMTP_USER, and SMTP_PASS.");
   }
 
+  const name = escapeHtml(payload.name);
+  const email = escapeHtml(payload.email);
+  const organization = escapeHtml(payload.organization || "(none)");
+  const need = escapeHtml(payload.need);
+  const message = escapeHtml(payload.message).replace(/\r?\n/g, "<br />");
+
   const html = `
     <div>
       <h2>New Contact Submission</h2>
-      <p><strong>Name:</strong> ${payload.name}</p>
-      <p><strong>Email:</strong> ${payload.email}</p>
-      <p><strong>Organization:</strong> ${payload.organization || "(none)"}</p>
-      <p><strong>Need:</strong> ${payload.need}</p>
+      <p><strong>Name:</strong> ${name}</p>
+      <p><strong>Email:</strong> ${email}</p>
+      <p><strong>Organization:</strong> ${organization}</p>
+      <p><strong>Need:</strong> ${need}</p>
       <p><strong>Message:</strong></p>
-      <p>${payload.message.replace(/\n/g, "<br />")}</p>
+      <p>${message}</p>
     </div>
   `;
 
@@ -45,9 +66,9 @@ export async function sendSupportEmail(payload: {
     // Must match the authenticated SMTP account or Gmail will flag/drop the message.
     from: `theCareLineMD Website <${smtpUser}>`,
     // Clicking "Reply" in the inbox will go straight to the visitor.
-    replyTo: `${payload.name} <${payload.email}>`,
+    replyTo: { name: oneLine(payload.name), address: payload.email },
     to: "thecarelinemd@gmail.com",
-    subject: `New contact request from ${payload.name}`,
+    subject: `New contact request from ${oneLine(payload.name)}`,
     text: `Name: ${payload.name}\nEmail: ${payload.email}\nOrganization: ${payload.organization || "(none)"}\nNeed: ${payload.need}\nMessage:\n${payload.message}`,
     html,
   });

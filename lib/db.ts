@@ -31,9 +31,21 @@ export function getDb() {
   return ensureDb();
 }
 
-// Run once at startup / first call to make sure the table exists.
-// Safe to call repeatedly — CREATE TABLE IF NOT EXISTS is idempotent.
-export async function ensureSchema() {
+// Make sure the table exists. The CREATE runs once per server instance (the
+// promise is cached); if it fails, the cache is cleared so the next call retries.
+let schemaReady: Promise<void> | null = null;
+
+export function ensureSchema(): Promise<void> {
+  if (!schemaReady) {
+    schemaReady = createSchema().catch((err) => {
+      schemaReady = null;
+      throw err;
+    });
+  }
+  return schemaReady;
+}
+
+async function createSchema() {
   const sql = getDb();
   await sql`
     CREATE TABLE IF NOT EXISTS submissions (

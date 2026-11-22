@@ -14,6 +14,8 @@ export const SITE = {
   tagline: "Medical Billing, RCM & Healthcare Software",
   phone: "(800) 555-0182",
   email: "hello@thecarelinemd.com",
+  /** Client login portal (external app). */
+  loginUrl: "https://login.thecarelinemd.com",
   locale: "en_US",
 };
 

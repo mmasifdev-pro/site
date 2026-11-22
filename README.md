@@ -18,12 +18,17 @@ npm start
 
 ## Configuration
 
-Set your production domain so canonical URLs, the sitemap, robots, and Open Graph tags are correct:
+Copy the example file and fill in real values. `.env.local` is git-ignored — put secrets there (or in your host's environment settings), never in `.env.example`.
 
 ```bash
 cp .env.example .env.local
-# edit NEXT_PUBLIC_SITE_URL=https://www.thecarelinemd.com
 ```
+
+| Variable | Purpose |
+|----------|---------|
+| `NEXT_PUBLIC_SITE_URL` | Production domain for canonical URLs, sitemap, robots, Open Graph |
+| `DATABASE_URL` | Postgres connection string — contact submissions are stored in the `submissions` table (created automatically) |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | SMTP account that emails each new submission to the support inbox |
 
 ## Routes
 
@@ -48,11 +53,15 @@ All detail pages are prerendered at build time via `generateStaticParams`.
 
 ## Deployment
 
-**Vercel (recommended):** import the repo, set `NEXT_PUBLIC_SITE_URL`, deploy. Zero extra config.
+**Vercel (recommended):** import the repo, set the environment variables above, deploy.
 
 **Any Node host:** `npm run build && npm start`.
 
-**Static hosts** (Netlify, S3, nginx, GitHub Pages): add `output: "export"` to `next.config.mjs`, run `npm run build`, and serve the generated `out/` directory. All content is static, so export works fully — the contact form is client-side only.
+Static export (`output: "export"`) is **not** supported: the contact form posts to the server route `app/api/contact/route.ts`, which needs a Node runtime.
+
+## Contact form
+
+`POST /api/contact` validates the input (required fields, email format, length limits), drops bot submissions caught by a hidden honeypot field, rate-limits each IP to 5 submissions per 10 minutes, stores the submission in Postgres, then emails it. The rate limit is in memory, so on serverless hosts it applies per instance.
 
 ## Content
 
@@ -61,5 +70,4 @@ All marketing copy and the content model live in [`lib/data.ts`](lib/data.ts) (s
 ## Notes before going live
 
 - Replace the illustrative stats and bracketed `[Add ...]` placeholders (About page, home security section) with verified figures and real compliance documentation.
-- The contact form currently only shows a client-side confirmation — wire `components/ContactForm.tsx` `onSubmit` to your CRM/endpoint.
-- Set real values in `lib/site.ts` (phone, email) if they differ.
+- Set real values in `lib/site.ts` — the phone number `(800) 555-0182` is a placeholder and also appears in the site's structured data.
