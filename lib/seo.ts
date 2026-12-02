@@ -89,61 +89,61 @@ const SEO: Record<string, PageSeo> = {
     title: "Medical Billing Services for Practices",
     description:
       "Outsourced medical billing for practices: charge entry, CPT/ICD-10 coding, daily claim submission and payment posting, run by a dedicated billing team.",
-    updated: "2026-07-25",
+    updated: "2026-12-02",
   },
   "/services/medical-coding": {
     title: "Medical Coding Services by Certified Coders",
     description:
       "Certified medical coders for CPT, HCPCS and ICD-10: documentation review and coding audits against payer rules before claims go out, to cut coding denials.",
-    updated: "2026-07-25",
+    updated: "2026-12-02",
   },
   "/services/claims-processing": {
     title: "Medical Claims Processing Services",
     description:
       "Professional (CMS-1500) and institutional (UB-04) claims scrubbed before submission, sent through the clearinghouse and followed with payers to payment.",
-    updated: "2026-07-25",
+    updated: "2026-12-02",
   },
   "/services/payment-posting": {
     title: "Payment Posting Services: ERA & EOB",
     description:
       "ERA and paper EOB payment posting with contractual adjustments, reconciliation and underpayment flagging, so your books match what payers actually paid.",
-    updated: "2026-07-25",
+    updated: "2026-12-02",
   },
   "/services/denial-management": {
     title: "Denial Management Services for Practices",
     description:
       "Denial management that triages every denial by reason code, files timely appeals and reports trends back to your team, so the same denials stop repeating.",
-    updated: "2026-07-25",
+    updated: "2026-12-02",
   },
   "/services/idr-appeals-management": {
     title: "IDR & Appeals Services (No Surprises Act)",
     description:
       "Independent Dispute Resolution (IDR) under the No Surprises Act and complex payer appeals: case preparation, escalation and tracking for out-of-network claims.",
-    updated: "2026-07-25",
+    updated: "2026-12-02",
   },
   "/services/ar-management": {
     title: "AR Management & Follow-Up Services",
     description:
       "Accounts receivable management: aging-bucket workflows, payer and patient follow-up on a set schedule, and AR reporting until every balance is resolved.",
-    updated: "2026-07-25",
+    updated: "2026-12-02",
   },
   "/services/eligibility-verification": {
     title: "Eligibility Verification & Prior Auth",
     description:
       "Insurance eligibility verification and prior authorization before each visit, with patient responsibility estimates, to avoid front-desk surprises and denials.",
-    updated: "2026-07-25",
+    updated: "2026-12-02",
   },
   "/services/credentialing": {
     title: "Provider Credentialing & Payer Enrollment",
     description:
       "Provider credentialing services: payer enrollment, re-credentialing and CAQH upkeep handled end to end, so new providers can bill and get paid without delays.",
-    updated: "2026-07-25",
+    updated: "2026-12-02",
   },
   "/services/revenue-cycle-management": {
     title: "Revenue Cycle Management (RCM) Services",
     description:
       "Revenue cycle management services from eligibility to final payment, run as one accountable process with analytics, reporting and continuous improvement.",
-    updated: "2026-07-25",
+    updated: "2026-12-02",
   },
 
   // ---- Software ------------------------------------------------------------

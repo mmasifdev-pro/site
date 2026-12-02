@@ -96,6 +96,78 @@ export function FaqList({ faq }: { faq: { q: string; a: string }[] }) {
   );
 }
 
+/**
+ * Plain text with inline internal links written as [label](/path). Lets long-form copy link to related
+ * pages (good for readers and for search engines) without putting JSX in the content files.
+ */
+export function RichText({ text }: { text: string }) {
+  const parts: React.ReactNode[] = [];
+  const re = /\[([^\]]+)\]\((\/[^)\s]*)\)/g;
+  let last = 0;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(text))) {
+    if (m.index > last) parts.push(text.slice(last, m.index));
+    parts.push(
+      <Link key={m.index} href={m[2]} style={css("color:#0B8482;font-weight:600;text-decoration:underline;text-underline-offset:2px;")}>
+        {m[1]}
+      </Link>
+    );
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) parts.push(text.slice(last));
+  return <>{parts}</>;
+}
+
+/** Body paragraphs for long-form sections. */
+export function Prose({ paragraphs }: { paragraphs: string[] }) {
+  return (
+    <div style={css("display:flex;flex-direction:column;gap:16px;max-width:780px;margin-bottom:56px;")}>
+      {paragraphs.map((p, i) => (
+        <p key={i} style={css("font-size:16px;line-height:1.75;color:#2B3A49;margin:0;")}>
+          <RichText text={p} />
+        </p>
+      ))}
+    </div>
+  );
+}
+
+/** Numbered "How it works" steps. */
+export function StepList({ steps }: { steps: { title: string; desc: string }[] }) {
+  return (
+    <ol style={css("list-style:none;padding:0;margin:0 0 56px;display:flex;flex-direction:column;gap:12px;max-width:820px;")}>
+      {steps.map((s, i) => (
+        <li key={i} style={css("display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid #E2E8ED;border-radius:12px;padding:18px 20px;")}>
+          <span aria-hidden="true" style={css("flex:0 0 32px;height:32px;border-radius:50%;background:#EAF6F5;color:#0B8482;font-family:'Manrope',sans-serif;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;")}>
+            {i + 1}
+          </span>
+          <div>
+            <div style={css("font-family:'Manrope',sans-serif;font-weight:700;font-size:15.5px;color:#0A1F44;margin-bottom:4px;")}>{s.title}</div>
+            <div style={css("font-size:14.5px;color:#5C6B7A;line-height:1.6;")}>
+              <RichText text={s.desc} />
+            </div>
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** A titled card with a bullet list (e.g. "Who it's for"). */
+export function BulletCard({ title, items }: { title: string; items: string[] }) {
+  return (
+    <div style={css("background:#fff;border:1px solid #E2E8ED;border-radius:13px;padding:22px 24px;")}>
+      <h3 style={css("font-family:'Manrope',sans-serif;font-weight:800;font-size:17px;color:#0A1F44;margin:0 0 12px;")}>{title}</h3>
+      <ul style={css("margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;")}>
+        {items.map((it, i) => (
+          <li key={i} style={css("font-size:14.5px;color:#2B3A49;line-height:1.55;")}>
+            <RichText text={it} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export function H2({ children, style }: { children: React.ReactNode; style?: string }) {
   return (
     <h2 style={css("font-family:'Manrope',sans-serif;font-size:23px;font-weight:800;color:#0A1F44;margin:0 0 20px;" + (style || ""))}>
