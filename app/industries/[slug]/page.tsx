@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { css } from "@/lib/css";
 import { INDUSTRIES } from "@/lib/data";
-import { findIndustry, relatedServices, contactHref, og } from "@/lib/site";
+import { findIndustry, relatedServices, contactHref } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 import { Breadcrumb, RelatedPills } from "@/components/ui";
 
 export const dynamic = "force-static";
@@ -17,13 +18,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const ind = findIndustry(slug);
   if (!ind) return {};
-  const title = `Medical Billing & Software for ${ind.name}`;
-  return {
-    title,
+  return pageMetadata(`/industries/${ind.slug}`, {
+    title: `Medical Billing & Software for ${ind.name}`,
     description: ind.summary,
-    alternates: { canonical: `/industries/${ind.slug}` },
-    openGraph: og({ title: `${title} | CareLineMD`, description: ind.summary, url: `/industries/${ind.slug}` }),
-  };
+  });
 }
 
 export default async function IndustryDetailPage({ params }: { params: Promise<{ slug: string }> }) {

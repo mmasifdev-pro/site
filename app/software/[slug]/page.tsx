@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { css } from "@/lib/css";
 import { SOFTWARE } from "@/lib/data";
-import { findSoftware, absUrl, contactHref, og, demoHref } from "@/lib/site";
+import { findSoftware, absUrl, pageUrl, contactHref, demoHref } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 import { Breadcrumb, FaqList, RelatedPills, H2, HeroButtons } from "@/components/ui";
 import { SoftwareMockup } from "@/components/Mockups";
 import { ScreenshotFrame, ScreenshotGallery } from "@/components/Screens";
@@ -19,12 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const s = findSoftware(slug);
   if (!s) return {};
-  return {
-    title: s.name,
-    description: s.intro,
-    alternates: { canonical: `/software/${s.slug}` },
-    openGraph: og({ title: `${s.name} | CareLineMD`, description: s.intro, url: `/software/${s.slug}` }),
-  };
+  return pageMetadata(`/software/${s.slug}`, { title: s.name, description: s.intro });
 }
 
 export default async function SoftwareDetailPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -46,7 +42,7 @@ export default async function SoftwareDetailPage({ params }: { params: Promise<{
         description: s.intro,
         offers: { "@type": "Offer", availability: s.comingSoon ? "https://schema.org/PreOrder" : "https://schema.org/InStock" },
         publisher: { "@id": absUrl("/#organization") },
-        url: absUrl(`/software/${s.slug}`),
+        url: pageUrl(`/software/${s.slug}`),
       },
       s.faq.length
         ? {

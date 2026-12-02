@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { css } from "@/lib/css";
-import { og, contactHref, demoHref, absUrl } from "@/lib/site";
+import { contactHref, demoHref, absUrl } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 import { Breadcrumb, FeatureGrid, FaqList, H2, HeroButtons } from "@/components/ui";
 import { ScreenshotGallery } from "@/components/Screens";
 import { BILLING_COMPANY_SCREENS } from "@/lib/screens";
@@ -11,12 +12,8 @@ const TITLE = "Billing Software for Medical Billing Companies";
 const DESCRIPTION =
   "One platform for every practice you bill for: separate practice data, shared work queues, claim scrubbing, eligibility checks, ERA posting, and reports for each client, under your own brand.";
 
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: "/for-billing-companies" },
-  openGraph: og({ title: `${TITLE} | CareLineMD`, description: DESCRIPTION, url: "/for-billing-companies" }),
-};
+// The short search description lives in lib/seo.ts; DESCRIPTION stays the fuller text for structured data.
+export const metadata: Metadata = pageMetadata("/for-billing-companies", { title: TITLE, description: DESCRIPTION });
 
 const FEATURES = [
   { title: "All your practices, one login", desc: "Each practice keeps its own patients, providers, and payers. Your billers switch between the practices they are assigned to without separate accounts." },

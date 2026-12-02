@@ -1,23 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { css } from "@/lib/css";
 import { INDUSTRIES } from "@/lib/data";
-import { og } from "@/lib/site";
 import { Breadcrumb } from "@/components/ui";
 
 export const dynamic = "force-static";
 
-export const metadata: Metadata = {
-  title: "Industries — Specialty-Specific Medical Billing & Software",
+export const metadata: Metadata = pageMetadata("/industries", {
+  title: "Industries",
   description:
     "Medical billing and healthcare software tuned to each specialty — primary care, cardiology, orthopedics, behavioral health, hospitals, radiology, dermatology, and more.",
-  alternates: { canonical: "/industries" },
-  openGraph: og({
-    title: "Industries — Specialty-Specific Medical Billing & Software | CareLineMD",
-    description: "Every specialty has its own coding rules, payer quirks, and workflow. Here's how we adapt.",
-    url: "/industries",
-  }),
-};
+});
 
 export default function IndustriesHubPage() {
   return (

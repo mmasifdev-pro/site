@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { css } from "@/lib/css";
 import { SERVICES } from "@/lib/data";
-import { findService, absUrl, contactHref, og, demoHref } from "@/lib/site";
+import { findService, absUrl, pageUrl, contactHref, demoHref } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 import { Breadcrumb, FeatureGrid, FaqList, RelatedPills, H2, HeroButtons } from "@/components/ui";
 
 export const dynamic = "force-static";
@@ -16,12 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const s = findService(slug);
   if (!s) return {};
-  return {
-    title: s.name,
-    description: s.intro,
-    alternates: { canonical: `/services/${s.slug}` },
-    openGraph: og({ title: `${s.name} | CareLineMD`, description: s.intro, url: `/services/${s.slug}` }),
-  };
+  return pageMetadata(`/services/${s.slug}`, { title: s.name, description: s.intro });
 }
 
 export default async function ServiceDetailPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -41,7 +37,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
         serviceType: s.name,
         provider: { "@id": absUrl("/#organization") },
         areaServed: "US",
-        url: absUrl(`/services/${s.slug}`),
+        url: pageUrl(`/services/${s.slug}`),
       },
       s.faq.length
         ? {

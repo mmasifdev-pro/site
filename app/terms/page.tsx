@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { css } from "@/lib/css";
-import { og, SITE } from "@/lib/site";
+import { SITE } from "@/lib/site";
 import { Breadcrumb } from "@/components/ui";
 
 export const dynamic = "force-static";
@@ -8,12 +9,11 @@ export const dynamic = "force-static";
 // Plain-language starting point written for this website. Have it reviewed by a lawyer before relying on it.
 const UPDATED = "December 2, 2026";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata("/terms", {
   title: "Terms of Use",
-  description: "Terms for using the CareLineMD website.",
-  alternates: { canonical: "/terms" },
-  openGraph: og({ title: "Terms of Use | CareLineMD", description: "Terms for using the CareLineMD website.", url: "/terms" }),
-};
+  description:
+    "Terms for using the CareLineMD website.",
+});
 
 const h2 = css("font-family:'Manrope',sans-serif;font-size:19px;font-weight:800;color:#0A1F44;margin:32px 0 10px;");
 const p = css("font-size:15px;color:#2B3A49;line-height:1.7;margin:0 0 12px;");

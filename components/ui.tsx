@@ -1,13 +1,29 @@
 import Link from "next/link";
 import { css } from "@/lib/css";
+import { pageUrl } from "@/lib/site";
 
 export type Crumb = { label: string; href?: string };
 
-/** Breadcrumb row. Use color "dark" on navy heroes, "light" on white pages. */
+/**
+ * Breadcrumb row. Use color "dark" on navy heroes, "light" on white pages.
+ * Also emits BreadcrumbList structured data so Google can show the path in results
+ * (the last crumb is the current page and needs no link).
+ */
 export function Breadcrumb({ items, tone = "dark" }: { items: Crumb[]; tone?: "dark" | "light" }) {
   const color = tone === "dark" ? "#93A5B8" : "#8A97A5";
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((c, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: c.label,
+      ...(c.href ? { item: pageUrl(c.href) } : {}),
+    })),
+  };
   return (
-    <div style={css(`font-size:13px;color:${color};margin-bottom:14px;`)}>
+    <nav aria-label="Breadcrumb" style={css(`font-size:13px;color:${color};margin-bottom:14px;`)}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       {items.map((c, i) => (
         <span key={i}>
           {c.href ? (
@@ -20,7 +36,7 @@ export function Breadcrumb({ items, tone = "dark" }: { items: Crumb[]; tone?: "d
           {i < items.length - 1 ? " / " : ""}
         </span>
       ))}
-    </div>
+    </nav>
   );
 }
 

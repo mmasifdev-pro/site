@@ -38,15 +38,35 @@ export const FOUNDER = {
 /** Where every "Book a demo" button goes: the booking page when set, otherwise the contact form. */
 export const demoHref = SITE.demoUrl || "/contact?need=demo";
 
-/** Absolute URL helper for a site-relative path. */
+/** Absolute URL helper for a site-relative path (files, fragments: used as given). */
 export function absUrl(path: string): string {
   return `${SITE.url}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
 /**
+ * Absolute URL of a page in its canonical form, with the trailing slash (`trailingSlash: true`
+ * in next.config). Use it for the sitemap and structured data so they match the canonical tag.
+ */
+export function pageUrl(path: string): string {
+  const p = path.startsWith("/") ? path : `/${path}`;
+  return absUrl(p.endsWith("/") ? p : `${p}/`);
+}
+
+/**
+ * Share card shown when any page is shared (LinkedIn, WhatsApp, X, Slack).
+ * Regenerate with `node scripts/make-og-image.mjs` after changing its text.
+ */
+export const OG_IMAGE = {
+  url: "/og-image.png",
+  width: 1200,
+  height: 630,
+  alt: "CareLineMD: medical billing, revenue cycle management and healthcare software",
+};
+
+/**
  * Builds a complete Open Graph object. Next.js replaces (does not deep-merge)
  * the `openGraph` field per route, so every page must carry the shared fields
- * (siteName / type / locale) itself — this helper guarantees that.
+ * (siteName / type / locale / image) itself — this helper guarantees that.
  */
 export function og(o: { title: string; description: string; url: string; type?: "website" | "article" }) {
   return {
@@ -56,6 +76,7 @@ export function og(o: { title: string; description: string; url: string; type?: 
     url: o.url,
     title: o.title,
     description: o.description,
+    images: [OG_IMAGE],
   };
 }
 

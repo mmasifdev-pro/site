@@ -2,22 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { css } from "@/lib/css";
 import { SOFTWARE } from "@/lib/data";
-import { og } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 import { Breadcrumb } from "@/components/ui";
 
 export const dynamic = "force-static";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata("/software", {
   title: "Healthcare Software — EHR, PMS, Patient Portal & CRM",
   description:
     "Modern healthcare software built to work together: EHR, practice management system (PMS), patient portal, and healthcare CRM. Run one, or run them all alongside our billing team.",
-  alternates: { canonical: "/software" },
-  openGraph: og({
-    title: "Healthcare Software — EHR, PMS, Patient Portal & CRM | CareLineMD",
-    description: "EHR, PMS, patient portal, and CRM — run one, or run them all alongside our billing team.",
-    url: "/software",
-  }),
-};
+});
 
 export default function SoftwareHubPage() {
   return (

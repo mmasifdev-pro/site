@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { css } from "@/lib/css";
-import { og, contactHref, absUrl } from "@/lib/site";
+import { contactHref, absUrl } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 import { Breadcrumb, FeatureGrid, FaqList, H2, HeroButtons } from "@/components/ui";
 
 export const dynamic = "force-static";
@@ -9,12 +10,8 @@ const TITLE = "Custom Healthcare Software Development";
 const DESCRIPTION =
   "Custom EHR, practice management, and patient portal development, healthcare integrations (HL7, FHIR, clearinghouses), and data migration for healthcare organizations in the US, the Gulf, and South Asia.";
 
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: "/software-services" },
-  openGraph: og({ title: `${TITLE} | CareLineMD`, description: DESCRIPTION, url: "/software-services" }),
-};
+// The short search description lives in lib/seo.ts; DESCRIPTION stays the fuller text for structured data.
+export const metadata: Metadata = pageMetadata("/software-services", { title: TITLE, description: DESCRIPTION });
 
 const SERVICES = [
   { title: "Custom EHR & PMS development", desc: "Clinical documentation, scheduling, billing, and reporting modules built around how your organization works." },

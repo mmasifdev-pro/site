@@ -7,8 +7,9 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Canonical page URLs end in "/" and "/about" redirects (308) to "/about/", so every page has one URL.
+  // (skipTrailingSlashRedirect was only needed for the old static export; it made both forms return 200.)
   trailingSlash: true,
-  skipTrailingSlashRedirect: true,
   compress: true,
   images: {
     unoptimized: true,

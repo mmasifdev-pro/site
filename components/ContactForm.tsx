@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
+import { track } from "@vercel/analytics";
 import { css } from "@/lib/css";
 import { SITE, CONTACT_NEEDS, CONTACT_NEED_LABEL, COMPANY_TYPES, type ContactNeed } from "@/lib/site";
 import { Breadcrumb } from "@/components/ui";
@@ -40,7 +41,8 @@ export default function ContactForm() {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch("/api/contact", {
+      // Trailing slash: with trailingSlash on, "/api/contact" would answer with a 308 redirect first.
+      const response = await fetch("/api/contact/", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -61,6 +63,10 @@ export default function ContactForm() {
       if (!response.ok) {
         throw new Error(result?.error || "Unable to submit the form.");
       }
+
+      // Conversion event for Vercel Analytics. Only the request type, never name/email/message.
+      // (Custom events show in the dashboard on Vercel's Pro plan; on Hobby this is a no-op.)
+      track("Contact Submitted", { need: path, companyType: companyType || "not given" });
 
       setSubmitted(true);
       setName("");

@@ -1,22 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { css } from "@/lib/css";
-import { og, FOUNDER, demoHref } from "@/lib/site";
+import { FOUNDER, demoHref } from "@/lib/site";
 import { Breadcrumb, HeroButtons } from "@/components/ui";
 
 export const dynamic = "force-static";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata("/about", {
   title: "About",
   description:
     "CareLineMD is a technology and revenue-cycle partner for healthcare organizations, combining hands-on billing expertise with healthcare software we build ourselves.",
-  alternates: { canonical: "/about" },
-  openGraph: og({
-    title: "About | CareLineMD",
-    description: "A technology and revenue-cycle partner for healthcare organizations.",
-    url: "/about",
-  }),
-};
+});
 
 /** What we do - only things that exist today. */
 const WHAT_WE_DO = [

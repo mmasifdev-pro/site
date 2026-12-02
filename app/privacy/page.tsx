@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { css } from "@/lib/css";
-import { og, SITE } from "@/lib/site";
+import { SITE } from "@/lib/site";
 import { Breadcrumb } from "@/components/ui";
 
 export const dynamic = "force-static";
@@ -8,12 +9,11 @@ export const dynamic = "force-static";
 // Plain-language starting point written for this website. Have it reviewed by a lawyer before relying on it.
 const UPDATED = "December 2, 2026";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata("/privacy", {
   title: "Privacy Policy",
-  description: "How CareLineMD collects and uses information submitted through this website.",
-  alternates: { canonical: "/privacy" },
-  openGraph: og({ title: "Privacy Policy | CareLineMD", description: "How CareLineMD handles information submitted through this website.", url: "/privacy" }),
-};
+  description:
+    "How CareLineMD collects and uses information submitted through this website.",
+});
 
 const h2 = css("font-family:'Manrope',sans-serif;font-size:19px;font-weight:800;color:#0A1F44;margin:32px 0 10px;");
 const p = css("font-size:15px;color:#2B3A49;line-height:1.7;margin:0 0 12px;");
@@ -48,7 +48,7 @@ export default function PrivacyPage() {
 
         <h2 style={h2}>Who we share it with</h2>
         <p style={p}>
-          Only with service providers that run this website for us (website hosting, database hosting, and email delivery), and only as needed to provide those services. We may also disclose information if required by law.
+          Only with service providers that run this website for us (website hosting and analytics, database hosting, and email delivery), and only as needed to provide those services. We may also disclose information if required by law.
         </p>
 
         <h2 style={h2}>How long we keep it</h2>
@@ -57,6 +57,11 @@ export default function PrivacyPage() {
         <h2 style={h2}>Your choices</h2>
         <p style={p}>
           You can ask us to see, correct, or delete the information you sent us by emailing <a href={`mailto:${SITE.email}`} style={css("color:#0B8482;")}>{SITE.email}</a>.
+        </p>
+
+        <h2 style={h2}>Analytics</h2>
+        <p style={p}>
+          We use Vercel Web Analytics and Vercel Speed Insights, provided by our website host, to understand how the site is used and how fast it loads. They do not use cookies and are not used to identify you. They record pages viewed, the site that referred you, approximate country, browser and device type, and page-load speed, and we see this only as totals. When you submit the contact form we also record that a request was sent and its type (for example &quot;Medical Billing&quot;), but never your name, email, or message.
         </p>
 
         <h2 style={h2}>Fonts</h2>

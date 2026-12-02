@@ -87,22 +87,22 @@ export default function HomePage() {
           <div className="clmd-3col" style={css("display:grid;grid-template-columns:repeat(4,1fr);gap:18px;")}>
             <SoftwareCard slug="ehr" title="EHR" subtitle="Electronic Health Records">
               <div style={css("background:#0A1F44;padding:14px;height:96px;display:flex;align-items:center;justify-content:center;")}>
-                <img src="/ehr-logo.svg" alt="EHR logo" style={css("width:72px;height:72px;display:block;")} />
+                <img src="/ehr-logo.svg" alt="EHR logo" width={72} height={72} style={css("width:72px;height:72px;display:block;")} />
               </div>
             </SoftwareCard>
             <SoftwareCard slug="pms" title="PMS" subtitle="Practice Management System">
               <div style={css("background:#F6F8FA;padding:14px;height:96px;display:flex;align-items:center;justify-content:center;")}>
-                <img src="/pms-logo.svg" alt="PMS logo" style={css("width:72px;height:72px;display:block;")} />
+                <img src="/pms-logo.svg" alt="PMS logo" width={72} height={72} style={css("width:72px;height:72px;display:block;")} />
               </div>
             </SoftwareCard>
             <SoftwareCard slug="patient-portal" title="Patient Portal" subtitle="Self-service for patients">
               <div style={css("background:#F6F8FA;padding:14px;height:96px;display:flex;align-items:center;justify-content:center;")}>
-                <img src="/patient-portal-logo.svg" alt="Patient portal logo" style={css("width:72px;height:72px;display:block;")} />
+                <img src="/patient-portal-logo.svg" alt="Patient portal logo" width={72} height={72} style={css("width:72px;height:72px;display:block;")} />
               </div>
             </SoftwareCard>
             <SoftwareCard slug="healthcare-crm" title="Healthcare CRM" subtitle="Referrals & patient acquisition · Coming soon">
               <div style={css("background:#F6F8FA;padding:14px;height:96px;display:flex;align-items:center;justify-content:center;")}>
-                <img src="/healthcare-crm-logo.svg" alt="Healthcare CRM logo" style={css("width:72px;height:72px;display:block;")} />
+                <img src="/healthcare-crm-logo.svg" alt="Healthcare CRM logo" width={72} height={72} style={css("width:72px;height:72px;display:block;")} />
               </div>
             </SoftwareCard>
           </div>

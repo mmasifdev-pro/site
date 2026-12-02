@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { css } from "@/lib/css";
 import { RESOURCES } from "@/lib/data";
-import { findArticle, relatedServices, relatedSoftware, absUrl, og } from "@/lib/site";
+import { findArticle, relatedServices, relatedSoftware, absUrl, pageUrl, OG_IMAGE } from "@/lib/site";
+import { pageMetadata, seoFor } from "@/lib/seo";
 import { Breadcrumb, RelatedPills } from "@/components/ui";
 
 export const dynamic = "force-static";
@@ -16,12 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const a = findArticle(slug);
   if (!a) return {};
-  return {
-    title: a.title,
-    description: a.excerpt,
-    alternates: { canonical: `/resources/${a.slug}` },
-    openGraph: og({ type: "article", title: `${a.title} | CareLineMD`, description: a.excerpt, url: `/resources/${a.slug}` }),
-  };
+  return pageMetadata(`/resources/${a.slug}`, { title: a.title, description: a.excerpt, type: "article" });
 }
 
 export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -34,15 +30,19 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     ...relatedSoftware(a.relatedSlugs.software || []).map((x) => ({ name: x.name, href: `/software/${x.slug}` })),
   ];
 
+  const seo = seoFor(`/resources/${a.slug}`);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: a.title,
-    description: a.excerpt,
+    description: seo.description ?? a.excerpt,
     articleSection: a.category,
-    author: { "@id": absUrl("/#organization") },
+    image: absUrl(OG_IMAGE.url),
+    datePublished: seo.published ?? seo.updated,
+    dateModified: seo.updated,
+    author: { "@id": absUrl("/#founder") },
     publisher: { "@id": absUrl("/#organization") },
-    mainEntityOfPage: absUrl(`/resources/${a.slug}`),
+    mainEntityOfPage: pageUrl(`/resources/${a.slug}`),
     inLanguage: "en-US",
   };
 

@@ -2,23 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { css } from "@/lib/css";
 import { SERVICES } from "@/lib/data";
-import { og } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 import { Breadcrumb } from "@/components/ui";
 
 export const dynamic = "force-static";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata("/services", {
   title: "Medical Billing & Revenue Cycle Management Services",
   description:
     "End-to-end medical billing and RCM services — eligibility verification, coding, claims processing, denial management, AR, and credentialing — run by a dedicated healthcare billing team.",
-  alternates: { canonical: "/services" },
-  openGraph: og({
-    title: "Medical Billing & Revenue Cycle Management Services | CareLineMD",
-    description:
-      "End-to-end billing support — from eligibility checks to appeals — so your team can focus on patients, not paperwork.",
-    url: "/services",
-  }),
-};
+});
 
 export default function ServicesHubPage() {
   return (

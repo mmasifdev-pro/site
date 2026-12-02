@@ -10,9 +10,11 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "postgres": "^3.4.5",
+    "@vercel/analytics": "2.0.1",
+    "@vercel/speed-insights": "2.1.0",
     "next": "15.5.21",
     "nodemailer": "^6.10.0",
+    "postgres": "^3.4.5",
     "react": "19.0.0",
     "react-dom": "19.0.0"
   },
