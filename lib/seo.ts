@@ -162,8 +162,8 @@ const SEO: Record<string, PageSeo> = {
   "/software/patient-portal": {
     title: "Patient Portal Software for Practices",
     description:
-      "A patient portal for appointment requests, secure messaging and online bill pay, designed to be easy for patients and to cut down front-desk phone calls.",
-    updated: "2026-07-25",
+      "A patient portal for results, visit notes, appointments, secure messages, requests and online bill pay, with large text and plain words for older patients.",
+    updated: "2026-12-03",
   },
   "/software/healthcare-crm": {
     title: "Healthcare CRM for Patient Referrals",

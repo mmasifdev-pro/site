@@ -70,6 +70,8 @@ export default function Footer() {
               <Link href="/resources" className="clmd-footer-link" style={css(footLink)}>Resources</Link>
               <Link href="/about" className="clmd-footer-link" style={css(footLink)}>About Us</Link>
               <Link href="/contact" className="clmd-footer-link" style={css(footLink)}>Contact</Link>
+              <a href={SITE.loginUrl} className="clmd-footer-link" style={css(footLink)}>Client login</a>
+              <a href={SITE.patientLoginUrl} className="clmd-footer-link" style={css(footLink)}>Patient login</a>
             </div>
           </div>
         </div>

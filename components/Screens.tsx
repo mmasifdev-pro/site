@@ -10,7 +10,7 @@ export function ScreenshotFrame({ shot, priority = false }: { shot: Screenshot; 
           <span style={css("width:9px;height:9px;border-radius:50%;background:#E5867A;")} />
           <span style={css("width:9px;height:9px;border-radius:50%;background:#E9C46A;")} />
           <span style={css("width:9px;height:9px;border-radius:50%;background:#7CC59B;")} />
-          <span style={css("margin-left:10px;font-size:11.5px;color:#8A97A5;font-family:monospace;")}>login.thecarelinemd.com</span>
+          <span style={css("margin-left:10px;font-size:11.5px;color:#8A97A5;font-family:monospace;")}>{shot.host ?? "login.thecarelinemd.com"}</span>
         </div>
         <img
           src={shot.src}

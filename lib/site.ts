@@ -19,6 +19,8 @@ export const SITE = {
   demoUrl: "",
   /** Client login portal (external app). */
   loginUrl: "https://login.thecarelinemd.com",
+  /** Patient portal sign-in (external app). */
+  patientLoginUrl: "https://portal.thecarelinemd.com",
   locale: "en_US",
 };
 

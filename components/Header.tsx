@@ -110,6 +110,9 @@ export default function Header() {
           <a href={SITE.loginUrl} className="clmd-navitem" style={css(navLink + "white-space:nowrap;")}>
             Client login
           </a>
+          <a href={SITE.patientLoginUrl} className="clmd-navitem" style={css(navLink + "white-space:nowrap;")}>
+            Patient login
+          </a>
           <Link href="/contact" style={css("background:none;border:1px solid #D7DEE5;color:#16232F;font:inherit;font-weight:600;font-size:14px;padding:10px 18px;border-radius:8px;cursor:pointer;text-decoration:none;")}>
             Contact
           </Link>
@@ -145,6 +148,9 @@ export default function Header() {
           <MobileLink href="/contact" onClick={closeAll}>Contact</MobileLink>
           <a href={SITE.loginUrl} onClick={closeAll} style={css("padding:12px 8px;font-weight:700;color:#0A1F44;cursor:pointer;text-decoration:none;")}>
             Client login
+          </a>
+          <a href={SITE.patientLoginUrl} onClick={closeAll} style={css("padding:12px 8px;font-weight:700;color:#0A1F44;cursor:pointer;text-decoration:none;")}>
+            Patient login
           </a>
           <Link href={demoHref} onClick={closeAll} style={css("margin-top:8px;background:#0EA5A6;border:none;color:#fff;font:inherit;font-weight:700;font-size:15px;padding:14px;border-radius:8px;cursor:pointer;text-align:center;text-decoration:none;")}>
             Book a Demo

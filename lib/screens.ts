@@ -3,7 +3,8 @@
  * Files live in /public/screens. The first screenshot of a page is shown in its hero.
  * Never add a screenshot that shows real patient data.
  */
-export type Screenshot = { src: string; alt: string; caption: string; width: number; height: number };
+/** host: address shown in the frame's bar (default login.thecarelinemd.com). */
+export type Screenshot = { src: string; alt: string; caption: string; width: number; height: number; host?: string };
 
 export const SCREENS = {
   ehrSummary: {
@@ -55,11 +56,60 @@ export const SCREENS = {
     width: 800,
     height: 372,
   },
+  portalHome: {
+    src: "/screens/portal-home.webp",
+    host: "portal.thecarelinemd.com",
+    alt: "CareLineMD Patient Portal home page for a demo patient, with the next appointment and large task tiles",
+    caption: "Home page: the next appointment first, then big, plainly named tiles for everything a patient needs.",
+    width: 800,
+    height: 499,
+  },
+  portalAppointments: {
+    src: "/screens/portal-appointments.webp",
+    host: "portal.thecarelinemd.com",
+    alt: "CareLineMD Patient Portal appointments list for a demo patient",
+    caption: "Upcoming visits with the provider, location, and office phone, and a button to ask for a new appointment.",
+    width: 800,
+    height: 499,
+  },
+  portalRequests: {
+    src: "/screens/portal-requests.webp",
+    host: "portal.thecarelinemd.com",
+    alt: "CareLineMD Patient Portal requests page with appointment, refill, address, insurance, and records options",
+    caption: "Requests to the office: an appointment, a refill, new contact details or insurance, or a copy of records.",
+    width: 800,
+    height: 499,
+  },
+  portalResult: {
+    src: "/screens/portal-result.webp",
+    host: "portal.thecarelinemd.com",
+    alt: "Lipid panel result in the CareLineMD Patient Portal with a note from the provider, for a demo patient",
+    caption: "Test results in plain words: each value with its normal range, high values marked, and a note from the provider.",
+    width: 800,
+    height: 500,
+  },
+  portalMessage: {
+    src: "/screens/portal-message.webp",
+    host: "portal.thecarelinemd.com",
+    alt: "Secure message conversation between a demo patient and the doctor's office in the CareLineMD Patient Portal",
+    caption: "Secure messages: patients ask the office a question and get an email when the answer is ready.",
+    width: 800,
+    height: 500,
+  },
+  portalHealth: {
+    src: "/screens/portal-health.webp",
+    host: "portal.thecarelinemd.com",
+    alt: "My health page in the CareLineMD Patient Portal with medicines and allergies for a demo patient",
+    caption: "My health: medicines, allergies, health problems, vaccines, and latest vital signs, with a downloadable summary.",
+    width: 800,
+    height: 500,
+  },
 } satisfies Record<string, Screenshot>;
 
 /** Screenshots per software page (by slug). Pages not listed keep their illustration. */
 export const SOFTWARE_SCREENS: Record<string, Screenshot[]> = {
   ehr: [SCREENS.ehrSummary, SCREENS.ehrNote],
+  "patient-portal": [SCREENS.portalHome, SCREENS.portalResult, SCREENS.portalHealth, SCREENS.portalMessage, SCREENS.portalAppointments, SCREENS.portalRequests],
   pms: [SCREENS.pmsPatients, SCREENS.pmsScheduler, SCREENS.pmsCharges, SCREENS.pmsClaim, SCREENS.pmsAging],
 };
 
