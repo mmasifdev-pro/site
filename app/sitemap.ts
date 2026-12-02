@@ -13,6 +13,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absUrl("/resources"), lastModified: now, changeFrequency: "weekly", priority: 0.7 },
     { url: absUrl("/about"), lastModified: now, changeFrequency: "yearly", priority: 0.5 },
     { url: absUrl("/contact"), lastModified: now, changeFrequency: "yearly", priority: 0.6 },
+    { url: absUrl("/for-billing-companies"), lastModified: now, changeFrequency: "monthly", priority: 0.9 },
+    { url: absUrl("/software-services"), lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: absUrl("/privacy"), lastModified: now, changeFrequency: "yearly", priority: 0.2 },
+    { url: absUrl("/terms"), lastModified: now, changeFrequency: "yearly", priority: 0.2 },
   ];
 
   const dynamic: MetadataRoute.Sitemap = [

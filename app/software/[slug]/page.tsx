@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { css } from "@/lib/css";
 import { SOFTWARE } from "@/lib/data";
-import { findSoftware, absUrl, contactHref, og } from "@/lib/site";
+import { findSoftware, absUrl, contactHref, og, demoHref } from "@/lib/site";
 import { Breadcrumb, FaqList, RelatedPills, H2, HeroButtons } from "@/components/ui";
 import { SoftwareMockup } from "@/components/Mockups";
+import { ScreenshotFrame, ScreenshotGallery } from "@/components/Screens";
+import { SOFTWARE_SCREENS } from "@/lib/screens";
 
 export const dynamic = "force-static";
 export const dynamicParams = false;
@@ -31,6 +33,7 @@ export default async function SoftwareDetailPage({ params }: { params: Promise<{
   if (!s) notFound();
 
   const related = SOFTWARE.filter((x) => x.slug !== s.slug).slice(0, 3).map((x) => ({ name: x.name, href: `/software/${x.slug}` }));
+  const shots = SOFTWARE_SCREENS[s.slug] ?? [];
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -41,7 +44,7 @@ export default async function SoftwareDetailPage({ params }: { params: Promise<{
         applicationCategory: "HealthApplication",
         operatingSystem: "Web",
         description: s.intro,
-        offers: { "@type": "Offer", availability: "https://schema.org/InStock" },
+        offers: { "@type": "Offer", availability: s.comingSoon ? "https://schema.org/PreOrder" : "https://schema.org/InStock" },
         publisher: { "@id": absUrl("/#organization") },
         url: absUrl(`/software/${s.slug}`),
       },
@@ -67,15 +70,27 @@ export default async function SoftwareDetailPage({ params }: { params: Promise<{
           <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Software", href: "/software" }, { label: s.name }]} />
           <div className="clmd-hero-grid" style={css("display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;")}>
             <div>
+              {s.comingSoon ? (
+                <div style={css("display:inline-block;background:#E7A64C;color:#0A1F44;font-weight:800;font-size:12px;letter-spacing:0.05em;padding:6px 12px;border-radius:999px;margin-bottom:16px;")}>
+                  COMING SOON
+                </div>
+              ) : null}
               <h1 style={css("font-family:'Manrope',sans-serif;font-size:36px;font-weight:800;color:#fff;margin:0 0 14px;")}>{s.h1}</h1>
               <p style={css("color:#B7C4D1;font-size:16px;line-height:1.6;margin:0 0 28px;")}>{s.intro}</p>
-              <HeroButtons
-                primary={{ label: "Request a Demo", href: contactHref("software") }}
-                secondary={{ label: "Talk to an Expert", href: "/contact" }}
-              />
+              {s.comingSoon ? (
+                <HeroButtons
+                  primary={{ label: "Get Notified at Launch", href: contactHref("software") }}
+                  secondary={{ label: "See Available Software", href: "/software" }}
+                />
+              ) : (
+                <HeroButtons
+                  primary={{ label: "Book a Demo", href: demoHref }}
+                  secondary={{ label: "Talk to Us", href: contactHref("software") }}
+                />
+              )}
             </div>
             <div className="clmd-hero-mock">
-              <SoftwareMockup type={s.mockup} />
+              {shots.length ? <ScreenshotFrame shot={shots[0]} priority /> : <SoftwareMockup type={s.mockup} />}
             </div>
           </div>
         </div>
@@ -91,6 +106,13 @@ export default async function SoftwareDetailPage({ params }: { params: Promise<{
             </div>
           ))}
         </div>
+
+        {shots.length ? (
+          <>
+            <H2>See it in action</H2>
+            <ScreenshotGallery shots={shots} />
+          </>
+        ) : null}
 
         <H2>Frequently asked questions</H2>
         <FaqList faq={s.faq} />

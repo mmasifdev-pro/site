@@ -39,6 +39,8 @@ export async function sendSupportEmail(payload: {
   organization?: string;
   message: string;
   need: string;
+  companyType?: string;
+  country?: string;
 }) {
   if (!hasSmtpConfig || !transporter) {
     throw new Error("SMTP configuration is missing. Set SMTP_HOST, SMTP_PORT, SMTP_USER, and SMTP_PASS.");
@@ -48,6 +50,8 @@ export async function sendSupportEmail(payload: {
   const email = escapeHtml(payload.email);
   const organization = escapeHtml(payload.organization || "(none)");
   const need = escapeHtml(payload.need);
+  const companyType = escapeHtml(payload.companyType || "(not given)");
+  const country = escapeHtml(payload.country || "(not given)");
   const message = escapeHtml(payload.message).replace(/\r?\n/g, "<br />");
 
   const html = `
@@ -56,6 +60,8 @@ export async function sendSupportEmail(payload: {
       <p><strong>Name:</strong> ${name}</p>
       <p><strong>Email:</strong> ${email}</p>
       <p><strong>Organization:</strong> ${organization}</p>
+      <p><strong>Organization type:</strong> ${companyType}</p>
+      <p><strong>Country:</strong> ${country}</p>
       <p><strong>Need:</strong> ${need}</p>
       <p><strong>Message:</strong></p>
       <p>${message}</p>
@@ -68,8 +74,8 @@ export async function sendSupportEmail(payload: {
     // Clicking "Reply" in the inbox will go straight to the visitor.
     replyTo: { name: oneLine(payload.name), address: payload.email },
     to: "thecarelinemd@gmail.com",
-    subject: `New contact request from ${oneLine(payload.name)}`,
-    text: `Name: ${payload.name}\nEmail: ${payload.email}\nOrganization: ${payload.organization || "(none)"}\nNeed: ${payload.need}\nMessage:\n${payload.message}`,
+    subject: `New ${oneLine(payload.need)} request from ${oneLine(payload.name)}`,
+    text: `Name: ${payload.name}\nEmail: ${payload.email}\nOrganization: ${payload.organization || "(none)"}\nOrganization type: ${payload.companyType || "(not given)"}\nCountry: ${payload.country || "(not given)"}\nNeed: ${payload.need}\nMessage:\n${payload.message}`,
     html,
   });
 }

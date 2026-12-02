@@ -58,6 +58,9 @@ async function createSchema() {
       need TEXT NOT NULL
     );
   `;
+  // Added 2026-12: organization type and country. ADD COLUMN IF NOT EXISTS upgrades an existing table in place.
+  await sql`ALTER TABLE submissions ADD COLUMN IF NOT EXISTS company_type TEXT`;
+  await sql`ALTER TABLE submissions ADD COLUMN IF NOT EXISTS country TEXT`;
 }
 
 export type NewSubmission = {
@@ -66,6 +69,8 @@ export type NewSubmission = {
   organization?: string | null;
   message: string;
   need: string;
+  companyType?: string | null;
+  country?: string | null;
 };
 
 export async function insertSubmission(data: NewSubmission) {
@@ -73,8 +78,9 @@ export async function insertSubmission(data: NewSubmission) {
   await ensureSchema();
 
   const [row] = await sql`
-    INSERT INTO submissions (name, email, organization, message, need)
-    VALUES (${data.name}, ${data.email}, ${data.organization ?? null}, ${data.message}, ${data.need})
+    INSERT INTO submissions (name, email, organization, message, need, company_type, country)
+    VALUES (${data.name}, ${data.email}, ${data.organization ?? null}, ${data.message}, ${data.need},
+            ${data.companyType || null}, ${data.country || null})
     RETURNING id, created_at;
   `;
 

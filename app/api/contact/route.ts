@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server";
 import { insertSubmission } from "@/lib/db";
 import { sendSupportEmail } from "@/lib/email";
+import { CONTACT_NEEDS, COMPANY_TYPES } from "@/lib/site";
 
-const LIMITS = { name: 120, email: 254, organization: 200, message: 5000 } as const;
-const NEEDS = ["billing", "software", "both"] as const;
+const LIMITS = { name: 120, email: 254, organization: 200, message: 5000, country: 80 } as const;
+const NEEDS: readonly string[] = CONTACT_NEEDS;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // Simple per-IP rate limit: at most 5 submissions per 10 minutes.
@@ -62,7 +63,10 @@ export async function POST(request: Request) {
   const organization = String(body.organization ?? "").trim();
   const message = String(body.message ?? "").trim();
   const needRaw = String(body.need ?? "both").trim();
-  const need = (NEEDS as readonly string[]).includes(needRaw) ? needRaw : "both";
+  const need = NEEDS.includes(needRaw) ? needRaw : "both";
+  const companyTypeRaw = String(body.companyType ?? "").trim();
+  const companyType = (COMPANY_TYPES as readonly string[]).includes(companyTypeRaw) ? companyTypeRaw : "";
+  const country = String(body.country ?? "").trim();
 
   if (!name || !email || !message) {
     return NextResponse.json({ error: "Name, email, and message are required." }, { status: 400 });
@@ -74,19 +78,20 @@ export async function POST(request: Request) {
     name.length > LIMITS.name ||
     email.length > LIMITS.email ||
     organization.length > LIMITS.organization ||
-    message.length > LIMITS.message
+    message.length > LIMITS.message ||
+    country.length > LIMITS.country
   ) {
     return NextResponse.json({ error: "One or more fields are too long." }, { status: 400 });
   }
 
   try {
-    const row = await insertSubmission({ name, email, organization, message, need });
+    const row = await insertSubmission({ name, email, organization, message, need, companyType, country });
 
     // Log the id only — keep visitor names and emails out of server logs.
     console.log("Contact submission stored", { id: row.id, need });
 
     try {
-      await sendSupportEmail({ name, email, organization, message, need });
+      await sendSupportEmail({ name, email, organization, message, need, companyType, country });
     } catch (emailError) {
       console.error("Contact email error:", emailError);
     }

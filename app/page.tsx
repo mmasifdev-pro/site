@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { css } from "@/lib/css";
 import { SERVICES, SOFTWARE, INDUSTRIES, RESOURCES } from "@/lib/data";
-import { contactHref } from "@/lib/site";
+import { contactHref, demoHref } from "@/lib/site";
 import HomeDashboard from "@/components/HomeDashboard";
 
 export const dynamic = "force-static";
@@ -25,26 +25,13 @@ export default function HomePage() {
             <p style={css("font-size:18px;line-height:1.6;color:#4C5C6C;max-width:520px;margin:0 0 34px;")}>
               CareLineMD helps healthcare organizations improve revenue and modernize operations with expert medical billing &amp; revenue cycle management, paired with an EHR, PMS, and patient portal built to work together.
             </p>
-            <div style={css("display:flex;flex-wrap:wrap;gap:14px;margin-bottom:36px;")}>
-              <Link href="/contact" className="clmd-cta-primary" style={css("background:#0EA5A6;border:none;color:#fff;font:inherit;font-weight:700;font-size:15px;padding:15px 26px;border-radius:9px;text-decoration:none;")}>
-                Get Started
-              </Link>
-              <Link href="/contact" style={css("background:#fff;border:1px solid #D7DEE5;color:#0A1F44;font:inherit;font-weight:700;font-size:15px;padding:15px 26px;border-radius:9px;text-decoration:none;")}>
+            <div style={css("display:flex;flex-wrap:wrap;gap:14px;")}>
+              <Link href={demoHref} className="clmd-cta-primary" style={css("background:#0EA5A6;border:none;color:#fff;font:inherit;font-weight:700;font-size:15px;padding:15px 26px;border-radius:9px;text-decoration:none;")}>
                 Book a Demo
               </Link>
-              <Link href="/contact" style={css("color:#0A1F44;font:inherit;font-weight:600;font-size:15px;padding:15px 8px;text-decoration:underline;")}>
-                Talk to a Healthcare Expert →
+              <Link href="/contact" style={css("background:#fff;border:1px solid #D7DEE5;color:#0A1F44;font:inherit;font-weight:700;font-size:15px;padding:15px 26px;border-radius:9px;text-decoration:none;")}>
+                Talk to Us
               </Link>
-            </div>
-            <div>
-              <div style={css("font-size:12px;font-weight:700;letter-spacing:0.06em;color:#8A97A5;margin-bottom:12px;")}>
-                TRUSTED BY PRACTICES ACROSS THE COUNTRY
-              </div>
-              <div style={css("display:flex;flex-wrap:wrap;gap:28px;align-items:center;")}>
-                {["Summit Primary Care", "Bayview Ortho", "Cedar Behavioral Group", "Northfield Multi-Specialty"].map((n) => (
-                  <div key={n} style={css("font-family:'Manrope',sans-serif;font-weight:800;font-size:17px;color:#B7C1CB;")}>{n}</div>
-                ))}
-              </div>
             </div>
           </div>
           <HomeDashboard />
@@ -65,8 +52,17 @@ export default function HomePage() {
             <p style={css("color:#B7C4D1;font-size:14.5px;line-height:1.6;margin:0 0 20px;")}>Our RCM team backed by your own EHR, PMS, and patient portal — one partner, one data flow.</p>
             <Link href={contactHref("both")} className="clmd-cta-primary" style={css("display:block;text-align:center;background:#0EA5A6;border:none;color:#fff;font:inherit;font-weight:700;font-size:14px;padding:11px 18px;border-radius:8px;text-decoration:none;width:100%;box-sizing:border-box;")}>I need both →</Link>
           </div>
-          <PathCard tag="SW" tagBg="#0A1F44" title="Healthcare Software" body="EHR, PMS, patient portal, and CRM — modern healthcare software you can run standalone." href={contactHref("software")} cta="I need Software →" />
+          <PathCard tag="SW" tagBg="#0A1F44" title="Healthcare Software" body="EHR, PMS, and patient portal — modern healthcare software you can run standalone." href={contactHref("software")} cta="I need Software →" />
         </div>
+
+        {/* Billing companies */}
+        <Link href="/for-billing-companies" className="clmd-card-hover" style={css("margin-top:20px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:#EAF6F5;border:1px solid #BFE5E3;border-radius:16px;padding:24px 30px;text-decoration:none;")}>
+          <div>
+            <div style={css("font-family:'Manrope',sans-serif;font-size:18px;font-weight:800;color:#0A1F44;margin-bottom:4px;")}>Run a medical billing company?</div>
+            <div style={css("font-size:14.5px;color:#2B3A49;")}>Put every practice you bill for on one platform: one login, shared work queues, and reports for each client.</div>
+          </div>
+          <span style={css("font-weight:700;color:#0B8482;font-size:14.5px;white-space:nowrap;")}>Platform for billing companies →</span>
+        </Link>
       </section>
 
       {/* Services */}
@@ -104,7 +100,7 @@ export default function HomePage() {
                 <img src="/patient-portal-logo.svg" alt="Patient portal logo" style={css("width:72px;height:72px;display:block;")} />
               </div>
             </SoftwareCard>
-            <SoftwareCard slug="healthcare-crm" title="Healthcare CRM" subtitle="Referrals & patient acquisition">
+            <SoftwareCard slug="healthcare-crm" title="Healthcare CRM" subtitle="Referrals & patient acquisition · Coming soon">
               <div style={css("background:#F6F8FA;padding:14px;height:96px;display:flex;align-items:center;justify-content:center;")}>
                 <img src="/healthcare-crm-logo.svg" alt="Healthcare CRM logo" style={css("width:72px;height:72px;display:block;")} />
               </div>
@@ -113,37 +109,23 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Outcomes */}
+      {/* How the platform protects revenue (product capabilities, no outcome claims) */}
       <section style={css("background:#0A1F44;padding:72px 32px;")}>
         <div style={css("max-width:1280px;margin:0 auto;")}>
-          <h2 style={css("font-family:'Manrope',sans-serif;font-size:26px;font-weight:800;color:#fff;margin:0 0 40px;text-align:center;")}>Outcomes practices see when we take over RCM</h2>
-          <div className="clmd-4col" style={css("display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center;")}>
+          <h2 style={css("font-family:'Manrope',sans-serif;font-size:26px;font-weight:800;color:#fff;margin:0 0 12px;text-align:center;")}>Built to catch problems before the payer does</h2>
+          <p style={css("color:#93A5B8;font-size:15px;margin:0 auto 40px;text-align:center;max-width:620px;")}>The checks our billing team relies on are built into the software, so they run on every claim.</p>
+          <div className="clmd-4col" style={css("display:grid;grid-template-columns:repeat(4,1fr);gap:18px;")}>
             {[
-              ["32%*", "Avg. denial rate reduction"],
-              ["98.4%*", "Clean claim rate"],
-              ["9 days*", "Avg. reduction in days-in-AR"],
-              ["<24 hrs*", "Eligibility verification turnaround"],
-            ].map(([v, l]) => (
-              <div key={l}>
-                <div style={css("font-family:'Manrope',sans-serif;font-size:38px;font-weight:800;color:#fff;")}>{v}</div>
-                <div style={css("color:#93A5B8;font-size:14px;margin-top:6px;")}>{l}</div>
+              ["Claim scrubbing", "Every claim is checked against coding and payer rules before it is submitted."],
+              ["Eligibility checks", "Coverage is verified electronically before the visit, not after the denial."],
+              ["ERA posting", "Electronic remittances are posted against each charge, with variances flagged."],
+              ["Follow-up queues", "Unpaid and denied claims land in work queues until they are resolved."],
+            ].map(([t, d]) => (
+              <div key={t} style={css("background:#10284F;border:1px solid #1C3A66;border-radius:14px;padding:22px;")}>
+                <div style={css("font-family:'Manrope',sans-serif;font-size:16px;font-weight:800;color:#fff;margin-bottom:8px;")}>{t}</div>
+                <div style={css("color:#B7C4D1;font-size:14px;line-height:1.55;")}>{d}</div>
               </div>
             ))}
-          </div>
-          <div style={css("text-align:center;color:#6E85A0;font-size:12.5px;margin-top:28px;")}>
-            *Based on aggregated client outcomes over a 12-month period. Individual results vary by practice size, specialty, and payer mix.
-          </div>
-        </div>
-      </section>
-
-      {/* Testimonials */}
-      <section style={css("padding:72px 32px;")}>
-        <div style={css("max-width:1280px;margin:0 auto;")}>
-          <h2 style={css("font-family:'Manrope',sans-serif;font-size:27px;font-weight:800;color:#0A1F44;margin:0 0 32px;text-align:center;")}>What our clients say</h2>
-          <div className="clmd-3col" style={css("display:grid;grid-template-columns:repeat(3,1fr);gap:20px;")}>
-            <Testimonial quote={'"Switching our billing to CareLineMD cut our denial rate almost in half within two quarters. Their team caught issues our old vendor never flagged."'} name="Dr. Meera Anand" role="Summit Primary Care" />
-            <Testimonial quote={'"Having our PMS and billing team on the same platform removed the back-and-forth entirely. Scheduling, claims, and payments finally talk to each other."'} name="James Ortega" role="Practice Administrator, Bayview Ortho" />
-            <Testimonial quote={'"Our patients actually use the portal — appointment requests and bill pay dropped our front-desk call volume noticeably."'} name="Priya Chandrasekaran" role="Office Manager, Cedar Behavioral Group" />
           </div>
         </div>
       </section>
@@ -154,17 +136,16 @@ export default function HomePage() {
           <div>
             <h2 style={css("font-family:'Manrope',sans-serif;font-size:27px;font-weight:800;color:#0A1F44;margin:0 0 16px;")}>Security &amp; compliance-minded by design</h2>
             <p style={css("color:#5C6B7A;font-size:15px;line-height:1.65;margin:0;")}>
-              Our systems are built around the access controls, encryption practices, and audit logging that healthcare data handling requires. We work with practices to support their own HIPAA compliance obligations, including business associate agreements where applicable.
+              Our software is built around the access controls and encrypted connections that healthcare data requires. For practices that store patient data with us, we sign a Business Associate Agreement and host their system on HIPAA-eligible infrastructure.
             </p>
           </div>
           <div style={css("display:flex;flex-direction:column;gap:10px;")}>
-            {["Encryption in transit and at rest", "Role-based access controls", "Business Associate Agreements available"].map((t) => (
+            {["Encrypted connections (HTTPS) throughout", "Role-based access and two-factor sign-in", "Business Associate Agreements available"].map((t) => (
               <div key={t} style={css("display:flex;gap:12px;align-items:flex-start;background:#F6F8FA;border-radius:10px;padding:14px 16px;")}>
                 <div style={css("width:8px;height:8px;border-radius:50%;background:#0EA5A6;margin-top:6px;flex-shrink:0;")} />
                 <div style={css("font-size:14px;color:#2B3A49;")}>{t}</div>
               </div>
             ))}
-            <div style={css("font-size:12.5px;color:#8A97A5;margin-top:4px;")}>[Add your verified certifications, audit reports, or compliance badges here]</div>
           </div>
         </div>
       </section>
@@ -198,6 +179,30 @@ export default function HomePage() {
                 <div style={css("font-size:13.5px;color:#5C6B7A;line-height:1.5;")}>{r.excerpt}</div>
               </Link>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Software services worldwide */}
+      <section style={css("padding:72px 32px 0;")}>
+        <div className="clmd-3col" style={css("max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;background:#0A1F44;border-radius:18px;padding:40px;")}>
+          <div>
+            <div style={css("font-size:12px;font-weight:700;letter-spacing:0.06em;color:#5FD0CF;margin-bottom:10px;")}>SOFTWARE SERVICES · WORLDWIDE</div>
+            <h2 style={css("font-family:'Manrope',sans-serif;font-size:25px;font-weight:800;color:#fff;margin:0 0 12px;")}>Need custom healthcare software?</h2>
+            <p style={css("color:#B7C4D1;font-size:15px;line-height:1.6;margin:0;")}>
+              The team behind our EHR and PMS also builds custom healthcare software, integrations, and data migrations for organizations in the US and abroad.
+            </p>
+          </div>
+          <div style={css("display:flex;flex-direction:column;gap:12px;align-items:flex-start;")}>
+            {["Custom EHR / PMS development", "HL7, FHIR & clearinghouse integrations", "Data migration from legacy systems"].map((t) => (
+              <div key={t} style={css("display:flex;gap:10px;align-items:center;color:#fff;font-size:14.5px;")}>
+                <span style={css("width:8px;height:8px;border-radius:50%;background:#0EA5A6;flex-shrink:0;")} />
+                {t}
+              </div>
+            ))}
+            <Link href="/software-services" className="clmd-cta-primary" style={css("margin-top:8px;background:#0EA5A6;color:#fff;font-weight:700;font-size:14.5px;padding:12px 20px;border-radius:9px;text-decoration:none;")}>
+              Explore software services →
+            </Link>
           </div>
         </div>
       </section>
@@ -250,12 +255,3 @@ function SoftwareCard({ slug, title, subtitle, children }: { slug: string; title
   );
 }
 
-function Testimonial({ quote, name, role }: { quote: string; name: string; role: string }) {
-  return (
-    <div style={css("background:#fff;border:1px solid #E2E8ED;border-radius:14px;padding:26px;")}>
-      <p style={css("font-size:15px;line-height:1.6;color:#2B3A49;margin:0 0 18px;")}>{quote}</p>
-      <div style={css("font-weight:700;color:#0A1F44;font-size:14px;")}>{name}</div>
-      <div style={css("font-size:13px;color:#8A97A5;")}>{role}</div>
-    </div>
-  );
-}

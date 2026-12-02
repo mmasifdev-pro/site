@@ -12,12 +12,31 @@ export const SITE = {
   description:
     "CareLineMD helps healthcare organizations get paid faster and run smarter with expert medical billing, revenue cycle management, and an EHR, PMS, and patient portal built to work together.",
   tagline: "Medical Billing, RCM & Healthcare Software",
-  phone: "(800) 555-0182",
+  /** Public phone number. Leave "" until there is a real number: every place that shows it hides itself when empty. */
+  phone: "",
   email: "hello@thecarelinemd.com",
+  /** Booking page for demos (Calendly / Google Calendar link). While "", "Book a demo" opens the contact form instead. */
+  demoUrl: "",
   /** Client login portal (external app). */
   loginUrl: "https://login.thecarelinemd.com",
   locale: "en_US",
 };
+
+/**
+ * Founder card on the About page. It only appears once `name` is filled in; until then the page shows
+ * what the team covers, without names. Add a square photo to /public and put its path in `photo` (e.g. "/founder.jpg").
+ */
+export const FOUNDER = {
+  name: "Muhammad Asif",
+  title: "Founder & Software Architect",
+  bio:
+    "Muhammad has spent 13+ years building healthcare software for the US market: EHR, practice management, and revenue cycle systems, including HL7 interoperability and HIPAA-related requirements. For the last 3+ years he has led delivery for teams of 20+ engineers. He designed and leads the CareLineMD platform, from the PMS & EHR and IDR case management to hospital, pharmacy, and laboratory products. Based in Islamabad, working with clients remotely.",
+  linkedin: "https://www.linkedin.com/in/mianmasif",
+  photo: "/founder.jpg",
+};
+
+/** Where every "Book a demo" button goes: the booking page when set, otherwise the contact form. */
+export const demoHref = SITE.demoUrl || "/contact?need=demo";
 
 /** Absolute URL helper for a site-relative path. */
 export function absUrl(path: string): string {
@@ -56,5 +75,15 @@ export function relatedSoftware(slugs: string[]) {
 }
 
 /** Contact-path presets used by the CTA buttons across the site. */
-export type ContactNeed = "billing" | "software" | "both";
+export type ContactNeed = "billing" | "software" | "both" | "demo" | "billing-company" | "custom-development";
+export const CONTACT_NEEDS: ContactNeed[] = ["billing", "software", "both", "demo", "billing-company", "custom-development"];
+export const CONTACT_NEED_LABEL: Record<ContactNeed, string> = {
+  billing: "Medical Billing",
+  software: "Healthcare Software",
+  both: "Billing + Software",
+  demo: "Software Demo",
+  "billing-company": "Platform for my Billing Company",
+  "custom-development": "Custom Software Development",
+};
+export const COMPANY_TYPES = ["Medical practice", "Billing / RCM company", "Hospital or health system", "Other"] as const;
 export const contactHref = (need: ContactNeed) => `/contact?need=${need}`;

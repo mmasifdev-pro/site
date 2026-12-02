@@ -70,7 +70,7 @@ function OrganizationJsonLd() {
         url: SITE.url,
         description: SITE.description,
         email: SITE.email,
-        telephone: SITE.phone,
+        ...(SITE.phone ? { telephone: SITE.phone } : {}),
         areaServed: "US",
         knowsAbout: [
           "Medical Billing",

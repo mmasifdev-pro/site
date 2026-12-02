@@ -27,7 +27,7 @@ export default function HomeDashboard() {
         <div style={css("font-family:'Manrope',sans-serif;font-weight:700;font-size:15px;color:#0A1F44;")}>Revenue Cycle Overview</div>
         <div style={css("display:flex;align-items:center;gap:6px;font-size:12px;color:#1FA971;font-weight:600;")}>
           <span style={css("width:7px;height:7px;border-radius:50%;background:#1FA971;display:inline-block;")} />
-          Live
+          Sample data
         </div>
       </div>
 

@@ -1,25 +1,33 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { css } from "@/lib/css";
-import { SITE } from "@/lib/site";
+import { SITE, CONTACT_NEEDS, CONTACT_NEED_LABEL, COMPANY_TYPES, type ContactNeed } from "@/lib/site";
 import { Breadcrumb } from "@/components/ui";
 
-type Path = "billing" | "software" | "both";
-const LABEL: Record<Path, string> = {
-  billing: "Medical Billing",
-  software: "Healthcare Software",
-  both: "Billing + Software",
-};
+type Path = ContactNeed;
+const LABEL = CONTACT_NEED_LABEL;
 
 export default function ContactForm() {
-  const params = useSearchParams();
-  const initial = (params.get("need") as Path) || "both";
-  const [path, setPath] = useState<Path>(["billing", "software", "both"].includes(initial) ? initial : "both");
+  // First render must match the pre-built HTML (built without a query string), so start from "both"
+  // and apply ?need=... after the page has loaded (effect below).
+  const [path, setPath] = useState<Path>("both");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [organization, setOrganization] = useState("");
+  const [companyType, setCompanyType] = useState("");
+  const [country, setCountry] = useState("");
+
+  const params = useSearchParams();
+  const needParam = params.get("need");
+  useEffect(() => {
+    const need = new URLSearchParams(window.location.search).get("need") || needParam;
+    if (need && CONTACT_NEEDS.includes(need as Path)) {
+      setPath(need as Path);
+      if (need === "billing-company") setCompanyType((t) => t || "Billing / RCM company");
+    }
+  }, [needParam]);
   const [message, setMessage] = useState("");
   const [website, setWebsite] = useState(""); // honeypot — hidden from people, bots fill it
   const [submitted, setSubmitted] = useState(false);
@@ -41,6 +49,8 @@ export default function ContactForm() {
           name,
           email,
           organization,
+          companyType,
+          country,
           message,
           need: path,
           website,
@@ -56,6 +66,8 @@ export default function ContactForm() {
       setName("");
       setEmail("");
       setOrganization("");
+      setCompanyType("");
+      setCountry("");
       setMessage("");
       window.scrollTo(0, 0);
     } catch (err) {
@@ -94,9 +106,11 @@ export default function ContactForm() {
           <div>
             <div style={css("font-size:13px;font-weight:700;color:#8A97A5;margin-bottom:12px;")}>WHAT DO YOU NEED?</div>
             <div style={css("display:flex;gap:10px;margin-bottom:28px;flex-wrap:wrap;")}>
-              <button type="button" onClick={() => setPath("billing")} style={pathBtn(path === "billing")}>Medical Billing</button>
-              <button type="button" onClick={() => setPath("software")} style={pathBtn(path === "software")}>Healthcare Software</button>
-              <button type="button" onClick={() => setPath("both")} style={pathBtn(path === "both")}>Both</button>
+              {CONTACT_NEEDS.map((n) => (
+                <button key={n} type="button" aria-pressed={path === n} onClick={() => setPath(n)} style={pathBtn(path === n)}>
+                  {LABEL[n]}
+                </button>
+              ))}
             </div>
             <form onSubmit={onSubmit} style={css("display:flex;flex-direction:column;gap:14px;")}>
               <div>
@@ -109,11 +123,27 @@ export default function ContactForm() {
               </div>
               <div>
                 <label style={label} htmlFor="org">Organization</label>
-                <input id="org" maxLength={200} type="text" value={organization} onChange={(event) => setOrganization(event.target.value)} placeholder="Practice or hospital name" style={input} />
+                <input id="org" maxLength={200} type="text" value={organization} onChange={(event) => setOrganization(event.target.value)} placeholder="Practice, company, or hospital name" style={input} />
+              </div>
+              <div className="clmd-3col" style={css("display:grid;grid-template-columns:1fr 1fr;gap:14px;")}>
+                <div>
+                  <label style={label} htmlFor="ctype">Organization type</label>
+                  <select id="ctype" value={companyType} onChange={(event) => setCompanyType(event.target.value)} style={input}>
+                    <option value="">Select…</option>
+                    {COMPANY_TYPES.map((t) => (
+                      <option key={t} value={t}>{t}</option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label style={label} htmlFor="country">Country</label>
+                  <input id="country" maxLength={80} type="text" value={country} onChange={(event) => setCountry(event.target.value)} placeholder="United States" style={input} />
+                </div>
               </div>
               <div>
                 <label style={label} htmlFor="msg">What can we help with?</label>
                 <textarea id="msg" required maxLength={5000} rows={4} value={message} onChange={(event) => setMessage(event.target.value)} placeholder="A brief note on your billing or software needs" style={css("width:100%;box-sizing:border-box;border:1px solid #D7DEE5;border-radius:9px;padding:12px 14px;font:inherit;font-size:14.5px;resize:vertical;")} />
+                <div style={css("font-size:12.5px;color:#8A97A5;margin-top:6px;")}>Please don&apos;t include patient health information.</div>
               </div>
               <div aria-hidden="true" style={css("position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;")}>
                 <label htmlFor="website">Leave this field empty</label>
@@ -121,7 +151,7 @@ export default function ContactForm() {
               </div>
               {error ? <div style={css("color:#B91C1C;font-size:14px;margin-top:-4px;")}>{error}</div> : null}
               <button type="submit" className="clmd-cta-primary" disabled={isSubmitting} style={css("background:#0EA5A6;border:none;color:#fff;font:inherit;font-weight:700;font-size:15px;padding:14px;border-radius:9px;cursor:pointer;margin-top:6px;opacity:" + (isSubmitting ? "0.7" : "1") + ";")}>
-                {isSubmitting ? "Sending…" : "Request Consultation"}
+                {isSubmitting ? "Sending…" : path === "demo" ? "Request a Demo" : "Send Request"}
               </button>
             </form>
           </div>
@@ -132,8 +162,8 @@ export default function ContactForm() {
               <div style={css("display:flex;flex-direction:column;gap:12px;")}>
                 {[
                   "We review your practice details and goals",
-                  "A healthcare specialist reaches out within one business day",
-                  "We map out a billing assessment or software demo",
+                  "We reply by email within one business day",
+                  "We set up a demo, a billing assessment, or a project call",
                 ].map((t, i) => (
                   <div key={i} style={css("display:flex;gap:10px;font-size:13.5px;color:#2B3A49;")}>
                     <span style={css("font-weight:800;color:#0EA5A6;")}>{i + 1}.</span>
@@ -143,10 +173,16 @@ export default function ContactForm() {
               </div>
             </div>
             <div style={css("background:#0A1F44;border-radius:14px;padding:24px;")}> 
-              <div style={css("font-family:'Manrope',sans-serif;font-weight:700;font-size:15px;color:#fff;margin-bottom:10px;")}>Prefer to talk now?</div>
+              <div style={css("font-family:'Manrope',sans-serif;font-weight:700;font-size:15px;color:#fff;margin-bottom:10px;")}>Prefer email?</div>
               <div style={css("font-size:13.5px;color:#B7C4D1;line-height:1.6;")}>
-                Call {SITE.phone} or email {SITE.email}
+                {SITE.phone ? <>Call {SITE.phone} or email </> : <>Write to us at </>}
+                <a href={`mailto:${SITE.email}`} style={css("color:#5FD0CF;")}>{SITE.email}</a>
               </div>
+              {SITE.demoUrl ? (
+                <a href={SITE.demoUrl} target="_blank" rel="noopener noreferrer" style={css("display:inline-block;margin-top:14px;background:#0EA5A6;color:#fff;font-weight:700;font-size:14px;padding:10px 16px;border-radius:8px;text-decoration:none;")}>
+                  Pick a demo time →
+                </a>
+              ) : null}
             </div>
           </div>
         </div>

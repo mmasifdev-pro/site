@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { css } from "@/lib/css";
 import { SERVICES, SOFTWARE, INDUSTRIES } from "@/lib/data";
+import { SITE } from "@/lib/site";
 
 const colHead = "font-size:12px;font-weight:700;color:#4E6280;letter-spacing:0.04em;margin-bottom:14px;";
 const colList = "display:flex;flex-direction:column;gap:10px;";
@@ -19,6 +20,10 @@ export default function Footer() {
             <p style={css("font-size:13.5px;color:#7C8CA0;line-height:1.6;max-width:260px;margin:0;")}>
               Medical billing, revenue cycle management, and healthcare software for modern practices.
             </p>
+            <a href={`mailto:${SITE.email}`} className="clmd-footer-link" style={css("display:inline-block;margin-top:14px;font-size:13.5px;color:#B7C4D1;text-decoration:none;")}>
+              {SITE.email}
+            </a>
+            {SITE.phone ? <div style={css("margin-top:6px;font-size:13.5px;color:#B7C4D1;")}>{SITE.phone}</div> : null}
           </div>
 
           <div>
@@ -40,6 +45,8 @@ export default function Footer() {
                   {s.name}
                 </Link>
               ))}
+              <Link href="/for-billing-companies" className="clmd-footer-link" style={css(footLink)}>For Billing Companies</Link>
+              <Link href="/software-services" className="clmd-footer-link" style={css(footLink)}>Custom Software Services</Link>
             </div>
           </div>
 
@@ -69,10 +76,9 @@ export default function Footer() {
 
         <div style={css("border-top:1px solid #17284A;padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;")}>
           <div style={css("font-size:12.5px;color:#5A6C85;")}>© 2026 CareLineMD. All rights reserved.</div>
-          <div style={css("display:flex;gap:20px;font-size:12.5px;color:#5A6C85;")}>
-            <span>Privacy Policy</span>
-            <span>Terms of Service</span>
-            <span>Accessibility</span>
+          <div style={css("display:flex;gap:20px;font-size:12.5px;")}>
+            <Link href="/privacy" className="clmd-footer-link" style={css("color:#5A6C85;text-decoration:none;")}>Privacy Policy</Link>
+            <Link href="/terms" className="clmd-footer-link" style={css("color:#5A6C85;text-decoration:none;")}>Terms of Use</Link>
           </div>
         </div>
       </div>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { css } from "@/lib/css";
 import { SERVICES } from "@/lib/data";
-import { findService, absUrl, contactHref, og } from "@/lib/site";
+import { findService, absUrl, contactHref, og, demoHref } from "@/lib/site";
 import { Breadcrumb, FeatureGrid, FaqList, RelatedPills, H2, HeroButtons } from "@/components/ui";
 
 export const dynamic = "force-static";
@@ -67,7 +67,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
           <p style={css("color:#B7C4D1;font-size:16px;max-width:640px;line-height:1.6;margin:0 0 28px;")}>{s.intro}</p>
           <HeroButtons
             primary={{ label: "Get a Free Consultation", href: contactHref("billing") }}
-            secondary={{ label: "Talk to an Expert", href: "/contact" }}
+            secondary={{ label: "See the Software", href: demoHref }}
           />
         </div>
       </section>
@@ -75,17 +75,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
       <section style={css("max-width:1080px;margin:0 auto;padding:56px 32px;")}>
         <H2>What&apos;s included</H2>
         <FeatureGrid features={s.features} />
-
-        {s.hasMetrics && s.metrics.length > 0 && (
-          <div style={css("background:#F6F8FA;border-radius:16px;padding:32px;margin-bottom:56px;display:grid;grid-template-columns:repeat(2,1fr);gap:24px;")}>
-            {s.metrics.map((m, i) => (
-              <div key={i}>
-                <div style={css("font-family:'Manrope',sans-serif;font-size:30px;font-weight:800;color:#0A1F44;")}>{m.value}</div>
-                <div style={css("font-size:14px;color:#5C6B7A;margin-top:4px;")}>{m.label}</div>
-              </div>
-            ))}
-          </div>
-        )}
+        {/* Outcome metrics (s.metrics) are not shown until they can be backed by real client results. */}
 
         <H2>Frequently asked questions</H2>
         <FaqList faq={s.faq} />
